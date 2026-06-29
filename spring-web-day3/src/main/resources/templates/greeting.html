@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Приветствие</title>
+</head>
+<body>
+    <!--
+        th:text подставляет значение атрибута name, который контроллер положил
+        в Model. Thymeleaf сам экранирует вывод, поэтому ввод безопасен.
+    -->
+    <h2 th:text="'Привет, ' + ${name} + '!'">Привет, гость!</h2>
+    <p>Эта страница отрисована шаблоном из данных, переданных через Model.</p>
+    <p><a href="/">На главную</a></p>
+</body>
+</html>

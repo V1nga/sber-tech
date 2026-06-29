@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Spring Web MVC - День 3</title>
+</head>
+<body>
+    <h1>Spring Web MVC - День 3</h1>
+    <p>Доступные эндпоинты:</p>
+    <ul>
+        <!-- th:href с @{...(param=value)} сам собирает query-строку и экранирует её -->
+        <li><a th:href="@{/greet(name='Александр')}">/greet?name=Александр</a> - персональное приветствие (строкой)</li>
+        <li><a th:href="@{/greet/view(name='Александр')}">/greet/view?name=Александр</a> - то же через Model + шаблон</li>
+        <li><a th:href="@{/calc/add(a=2,b=3)}">/calc/add?a=2&amp;b=3</a> - сложение</li>
+        <li><a th:href="@{/calc/subtract(a=5,b=2)}">/calc/subtract?a=5&amp;b=2</a> - вычитание</li>
+        <li><a th:href="@{/welcome.html}">/welcome.html</a> - статическая страница</li>
+        <li><a th:href="@{/static-page}">/static-page</a> - редирект на статическую страницу</li>
+    </ul>
+</body>
+</html>

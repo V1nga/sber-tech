@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор</title>
+</head>
+<body>
+    <!-- result заполняется только для известных операций -->
+    <h2 th:if="${result != null}"
+        th:text="${a} + ' ' + ${sign} + ' ' + ${b} + ' = ' + ${result}">2 + 3 = 5</h2>
+
+    <p th:if="${result == null}">
+        Неизвестная операция: <b th:text="${operation}">?</b>.
+        Доступны: <code>add</code>, <code>subtract</code>.
+    </p>
+
+    <p><a href="/">На главную</a></p>
+</body>
+</html>
