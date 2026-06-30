@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Файловый менеджер</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <style>
+        body { margin: 2rem; }
+        .path-segment { font-family: monospace; word-break: break-all; }
+    </style>
+</head>
+<body>
+<div class="ui container">
+
+    <h1 class="ui header">
+        <i class="folder open icon"></i>
+        <div class="content">Файловый менеджер</div>
+    </h1>
+
+    <!-- Текущий путь -->
+    <div class="ui segment path-segment" th:text="${listing.currentPath}">/home/user</div>
+
+    <!-- Кнопка "вверх" к родительскому каталогу -->
+    <div style="margin-bottom: 1rem;">
+        <a class="ui labeled icon button" th:if="${listing.hasParent()}"
+           th:href="@{/(path=${listing.parentPath})}">
+            <i class="arrow up icon"></i> Вверх
+        </a>
+        <div class="ui labeled icon disabled button" th:unless="${listing.hasParent()}">
+            <i class="arrow up icon"></i> Вверх (это корень)
+        </div>
+    </div>
+
+    <!-- Сообщение об ошибке вместо стека исключений -->
+    <div class="ui negative message" th:if="${listing.hasError()}">
+        <div class="header">Не удалось открыть каталог</div>
+        <p th:text="${listing.error}">Текст ошибки</p>
+    </div>
+
+    <!-- Таблица содержимого -->
+    <table class="ui celled striped table" th:unless="${listing.hasError()}">
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th class="right aligned collapsing">Размер</th>
+                <th class="collapsing">Изменён</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="file : ${listing.files}">
+                <td>
+                    <!-- Папки кликабельны и помечены жёлтой иконкой; файлы - нет -->
+                    <th:block th:if="${file.directory}">
+                        <i class="yellow folder icon"></i>
+                        <a th:href="@{/(path=${file.path})}" th:text="${file.name}">папка</a>
+                    </th:block>
+                    <th:block th:unless="${file.directory}">
+                        <i class="grey file outline icon"></i>
+                        <span th:text="${file.name}">файл.txt</span>
+                    </th:block>
+                </td>
+                <td class="right aligned collapsing" th:text="${file.readableSize()}">10 KB</td>
+                <td class="collapsing"
+                    th:text="${#temporals.format(file.lastModified, 'dd.MM.yyyy HH:mm:ss')}">
+                    01.01.2024 12:00:00
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ui info message"
+         th:if="${!listing.hasError() and listing.files.isEmpty()}">
+        Каталог пуст.
+    </div>
+
+</div>
+</body>
+</html>
