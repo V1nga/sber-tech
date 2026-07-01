@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Пользователи')}"></head>
+<body>
+<div class="ui container">
+
+    <div th:replace="~{fragments :: menu('users')}"></div>
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <h2 class="ui header">Пользователи</h2>
+
+    <table class="ui celled striped table">
+        <thead>
+            <tr>
+                <th class="collapsing">ID</th>
+                <th>Имя</th>
+                <th>Email</th>
+                <th class="center aligned collapsing">Книг</th>
+                <th class="center aligned collapsing">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}">1</td>
+                <td th:text="${user.name}">Имя</td>
+                <td th:text="${user.email}">email</td>
+                <td class="center aligned" th:text="${user.bookCount}">0</td>
+                <td class="center aligned">
+                    <div style="display:inline-flex; gap:.5rem; align-items:center;">
+                        <a class="ui blue icon button" title="Изменить"
+                           th:href="@{/users/{id}/edit(id=${user.id})}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                 viewBox="0 0 16 16" fill="currentColor" style="vertical-align:middle">
+                                <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11z"/>
+                            </svg>
+                        </a>
+                        <form th:action="@{/users/{id}/delete(id=${user.id})}" method="post"
+                              style="margin:0"
+                              onsubmit="return confirm('Удалить пользователя и его книги?');">
+                            <button class="ui red icon button" type="submit" title="Удалить">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                                     viewBox="0 0 16 16" fill="currentColor" style="vertical-align:middle">
+                                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${users.isEmpty()}">
+                <td colspan="5" class="center aligned">Пользователей пока нет</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="ui header">Добавить пользователя</h3>
+    <form class="ui form" th:action="@{/users}" method="post" th:object="${userForm}"
+          th:classappend="${#fields.hasErrors('*')} ? 'error'">
+        <div class="two fields">
+            <div class="field" th:classappend="${#fields.hasErrors('name')} ? 'error'">
+                <label>Имя</label>
+                <input type="text" th:field="*{name}" placeholder="Имя">
+                <div class="ui pointing red basic label" th:if="${#fields.hasErrors('name')}"
+                     th:errors="*{name}">ошибка</div>
+            </div>
+            <div class="field" th:classappend="${#fields.hasErrors('email')} ? 'error'">
+                <label>Email</label>
+                <input type="text" th:field="*{email}" placeholder="email@example.com">
+                <div class="ui pointing red basic label" th:if="${#fields.hasErrors('email')}"
+                     th:errors="*{email}">ошибка</div>
+            </div>
+        </div>
+        <button class="ui green button" type="submit">
+            <i class="plus icon"></i> Добавить
+        </button>
+    </form>
+
+</div>
+</body>
+</html>

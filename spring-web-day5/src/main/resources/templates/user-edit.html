@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Редактирование пользователя')}"></head>
+<body>
+<div class="ui container">
+
+    <div th:replace="~{fragments :: menu('users')}"></div>
+
+    <h2 class="ui header">Редактировать пользователя</h2>
+
+    <form class="ui form" th:action="@{/users/{id}(id=${userId})}" method="post"
+          th:object="${userForm}" th:classappend="${#fields.hasErrors('*')} ? 'error'">
+        <div class="field" th:classappend="${#fields.hasErrors('name')} ? 'error'">
+            <label>Имя</label>
+            <input type="text" th:field="*{name}">
+            <div class="ui pointing red basic label" th:if="${#fields.hasErrors('name')}"
+                 th:errors="*{name}">ошибка</div>
+        </div>
+        <div class="field" th:classappend="${#fields.hasErrors('email')} ? 'error'">
+            <label>Email</label>
+            <input type="text" th:field="*{email}">
+            <div class="ui pointing red basic label" th:if="${#fields.hasErrors('email')}"
+                 th:errors="*{email}">ошибка</div>
+        </div>
+        <button class="ui primary button" type="submit">Сохранить</button>
+        <a class="ui button" th:href="@{/users}">Отмена</a>
+    </form>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Редактирование книги')}"></head>
+<body>
+<div class="ui container">
+
+    <div th:replace="~{fragments :: menu('books')}"></div>
+
+    <h2 class="ui header">Редактировать книгу</h2>
+
+    <form class="ui form" th:action="@{/books/{id}(id=${bookId})}" method="post"
+          th:object="${bookForm}" th:classappend="${#fields.hasErrors('*')} ? 'error'">
+        <div class="field" th:classappend="${#fields.hasErrors('title')} ? 'error'">
+            <label>Название</label>
+            <input type="text" th:field="*{title}">
+            <div class="ui pointing red basic label" th:if="${#fields.hasErrors('title')}"
+                 th:errors="*{title}">ошибка</div>
+        </div>
+        <div class="field" th:classappend="${#fields.hasErrors('author')} ? 'error'">
+            <label>Автор</label>
+            <input type="text" th:field="*{author}">
+            <div class="ui pointing red basic label" th:if="${#fields.hasErrors('author')}"
+                 th:errors="*{author}">ошибка</div>
+        </div>
+        <div class="field">
+            <label>Владелец</label>
+            <select class="ui dropdown" th:field="*{userId}">
+                <option value="">— без владельца —</option>
+                <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.name}">Имя</option>
+            </select>
+        </div>
+        <button class="ui primary button" type="submit">Сохранить</button>
+        <a class="ui button" th:href="@{/books}">Отмена</a>
+    </form>
+
+</div>
+</body>
+</html>
