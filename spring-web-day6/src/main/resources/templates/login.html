@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Вход')}"></head>
+<body>
+<div class="ui container" style="max-width:400px; margin-top:5rem;">
+
+    <h2 class="ui header">Вход в библиотеку</h2>
+
+    <div class="ui negative message" th:if="${param.error}">
+        <i class="times icon"></i> Неверный email или пароль
+    </div>
+    <div class="ui positive message" th:if="${param.logout}">
+        <i class="check icon"></i> Вы вышли из системы
+    </div>
+
+    <form class="ui form" th:action="@{/login}" method="post">
+        <div class="field">
+            <label>Email</label>
+            <input type="text" name="username" placeholder="email@example.com" autofocus>
+        </div>
+        <div class="field">
+            <label>Пароль</label>
+            <input type="password" name="password">
+        </div>
+        <button class="ui primary button" type="submit">Войти</button>
+    </form>
+
+    <div class="ui message" style="margin-top:1.5rem;">
+        <p>Демо-доступы:</p>
+        <p>admin@example.com / admin123 (ADMIN)</p>
+        <p>alex@example.com / password123 (USER)</p>
+        <p>maria@example.com / password123 (USER)</p>
+    </div>
+
+</div>
+</body>
+</html>

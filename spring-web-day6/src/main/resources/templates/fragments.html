@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">Библиотека</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+    <style>
+        body { margin: 2rem; }
+    </style>
+</head>
+<body>
+
+<div th:fragment="menu(active)" class="ui secondary pointing menu">
+    <a class="item" th:classappend="${active == 'books'} ? 'active'" th:href="@{/books}">
+        <i class="book icon"></i> Книги
+    </a>
+    <a class="item" sec:authorize="hasRole('ADMIN')"
+       th:classappend="${active == 'users'} ? 'active'" th:href="@{/users}">
+        <i class="users icon"></i> Пользователи
+    </a>
+    <a class="item" sec:authorize="hasRole('ADMIN')" href="/h2-console" target="_blank">
+        <i class="database icon"></i> H2 Console
+    </a>
+    <div class="right menu">
+        <div class="item" sec:authentication="name" style="align-self:center;">email</div>
+        <div class="item" style="align-self:center;">
+            <form th:action="@{/logout}" method="post" style="margin:0;">
+                <button class="ui basic button" type="submit">Выйти</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="flash">
+    <div class="ui positive message" th:if="${message}">
+        <i class="check icon"></i><span th:text="${message}">ok</span>
+    </div>
+    <div class="ui negative message" th:if="${error}">
+        <i class="times icon"></i><span th:text="${error}">error</span>
+    </div>
+</div>
+
+</body>
+</html>
